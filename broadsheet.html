@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>The World in One Day — Friday 4 December 2026</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    width: 1024px;
+    height: 1024px;
+    overflow: hidden;
+    background: #F5F1E8;
+    color: #0B162C;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: 1024px;
+    height: 1024px;
+    display: flex;
+    flex-direction: column;
+    background: #F5F1E8;
+    overflow: hidden;
+  }
+
+  /* 1. MASTHEAD */
+  .masthead {
+    background: #0B162C;
+    color: #FFFFFF;
+    padding: 7px 14px 6px 14px;
+    border-bottom: 3px solid #B91C1C;
+    flex-shrink: 0;
+  }
+  .mast-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1px;
+  }
+  .mast-eyebrow {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+    color: #F59E0B;
+    text-transform: uppercase;
+  }
+  .mast-meta {
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: #CBD5E1;
+    text-transform: uppercase;
+  }
+  .mast-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 29px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.3px;
+    color: #FFFFFF;
+  }
+  .mast-kicker {
+    margin-top: 2px;
+    font-size: 9.2px;
+    font-weight: 700;
+    color: #FBBF24;
+    letter-spacing: 0.1px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  /* 2. KPI STRIP & UTC TIMELINE */
+  .kpi-strip {
+    display: flex;
+    align-items: stretch;
+    gap: 5px;
+    padding: 4px 12px;
+    background: #ECE5D8;
+    border-bottom: 1px solid #CFC5B4;
+    flex-shrink: 0;
+    height: 47px;
+  }
+  .kpi-label {
+    width: 68px;
+    flex-shrink: 0;
+    border: 2px solid #B91C1C;
+    background: #FFF7F5;
+    border-radius: 3px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2px 3px;
+  }
+  .kpi-label span {
+    font-size: 8.4px;
+    font-weight: 900;
+    line-height: 1.12;
+    letter-spacing: 0.35px;
+    color: #991B1B;
+    text-transform: uppercase;
+  }
+  .kpi-card {
+    flex: 1;
+    background: #FFFFFF;
+    border: 1px solid #D5CCB9;
+    border-top: 2px solid #0B162C;
+    border-radius: 2px;
+    padding: 2px 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+  }
+  .kpi-card.alert {
+    border-top-color: #B91C1C;
+  }
+  .kpi-val {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.04;
+    color: #0B162C;
+    letter-spacing: -0.35px;
+  }
+  .kpi-card.alert .kpi-val {
+    color: #B91C1C;
+  }
+  .kpi-desc {
+    font-size: 7.6px;
+    font-weight: 600;
+    line-height: 1.14;
+    color: #334155;
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  .timeline-bar {
+    height: 20px;
+    background: #132A46;
+    color: #E2E8F0;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 8.5px;
+    flex-shrink: 0;
+    border-bottom: 1px solid #0B162C;
+  }
+  .tl-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .tl-head {
+    font-weight: 800;
+    color: #FBBF24;
+    letter-spacing: 0.5px;
+  }
+  .tl-item strong {
+    color: #93C5FD;
+    font-weight: 700;
+  }
+  .tl-sep {
+    color: #64748B;
+  }
+
+  /* 3. HERO ROW (1-3) */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 6px 12px 0 12px;
+    flex-shrink: 0;
+  }
+  .hero-card {
+    background: #FFFFFF;
+    border: 1px solid #CCC2B0;
+    border-top: 3px solid #B91C1C;
+    border-radius: 3px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 190px;
+  }
+  .hero-art {
+    width: 100%;
+    height: 92px;
+    display: block;
+    background: #0B162C;
+    flex-shrink: 0;
+  }
+  .hero-body {
+    padding: 5px 8px 5px 8px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .card-kicker {
+    font-size: 7.7px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    color: #B91C1C;
+    text-transform: uppercase;
+  }
+  .hero-hed {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #0B162C;
+    margin-top: 1px;
+  }
+  .hero-deck {
+    font-size: 9.2px;
+    line-height: 1.24;
+    color: #334155;
+    margin-top: 2px;
+  }
+  .card-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #EAE3D5;
+    padding-top: 3px;
+    margin-top: 3px;
+  }
+  .card-src {
+    font-size: 7.5px;
+    font-weight: 600;
+    color: #64748B;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  /* EPISTEMIC BADGES */
+  .badge {
+    font-size: 6.8px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    padding: 1.5px 4.5px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .b-official  { background: #0F2942; }
+  .b-confirmed { background: #15803D; }
+  .b-reported  { background: #B45309; }
+  .b-claim     { background: #B91C1C; }
+
+  /* 4. SECONDARY CARDS (4-15, 6x2) */
+  .sec-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(2, 156px);
+    gap: 6px;
+    padding: 6px 12px 0 12px;
+    flex-shrink: 0;
+  }
+  .sec-card {
+    background: #FFFFFF;
+    border: 1px solid #CFC5B4;
+    border-top: 2px solid #0F2942;
+    border-radius: 3px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .sec-art {
+    width: 100%;
+    height: 52px;
+    display: block;
+    background: #0F2942;
+    flex-shrink: 0;
+  }
+  .sec-body {
+    padding: 3.5px 5.5px 4px 5.5px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .sec-kicker {
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: 0.35px;
+    color: #991B1B;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .sec-hed {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 10.7px;
+    font-weight: 700;
+    line-height: 1.13;
+    color: #0B162C;
+    margin-top: 1px;
+  }
+  .sec-deck {
+    font-size: 8.15px;
+    line-height: 1.21;
+    color: #334155;
+    margin-top: 1.5px;
+  }
+
+  /* 5. BOTTOM SPLIT: MAP (34%) + NAVY BRIEF PANEL (66%) */
+  .bottom-split {
+    display: grid;
+    grid-template-columns: 344px 1fr;
+    gap: 8px;
+    padding: 6px 12px 0 12px;
+    flex: 1;
+    min-height: 0;
+  }
+  .map-panel {
+    background: #FFFFFF;
+    border: 1px solid #CFC5B4;
+    border-top: 2px solid #0B162C;
+    border-radius: 3px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .panel-head {
+    background: #ECE5D8;
+    border-bottom: 1px solid #CFC5B4;
+    padding: 3px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .panel-title {
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    color: #0B162C;
+    text-transform: uppercase;
+  }
+  .panel-sub {
+    font-size: 7.4px;
+    font-weight: 700;
+    color: #475569;
+  }
+  .map-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #D8E8F4;
+    padding: 0;
+    overflow: hidden;
+  }
+  .map-svg {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: block;
+  }
+  .map-key {
+    background: #F8FAFC;
+    border-top: 1px solid #CBD5E1;
+    padding: 3px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 7.3px;
+    font-weight: 700;
+    color: #1E293B;
+    flex-shrink: 0;
+  }
+  .dot-key {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .swatch {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+
+  .briefs-panel {
+    background: #0B162C;
+    color: #F8FAFC;
+    border: 1px solid #0B162C;
+    border-top: 2px solid #F59E0B;
+    border-radius: 3px;
+    padding: 5px 9px 5px 9px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .briefs-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #243B61;
+    padding-bottom: 3px;
+    margin-bottom: 4px;
+    flex-shrink: 0;
+  }
+  .briefs-title {
+    font-size: 8.8px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    color: #FBBF24;
+    text-transform: uppercase;
+  }
+  .briefs-sub {
+    font-size: 7.5px;
+    font-weight: 600;
+    color: #94A3B8;
+  }
+  .briefs-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 11px;
+    flex: 1;
+    align-content: stretch;
+  }
+  .brief-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5px;
+  }
+  .brief-item {
+    font-size: 8.05px;
+    line-height: 1.23;
+    color: #E2E8F0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    padding-bottom: 1.5px;
+  }
+  .brief-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .b-num {
+    display: inline-block;
+    min-width: 12px;
+    font-weight: 800;
+    color: #FBBF24;
+  }
+  .b-loc {
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+  .b-src {
+    color: #93C5FD;
+    font-style: italic;
+    font-size: 7.4px;
+  }
+
+  /* 6. FOOTER AUDIT & LEGEND */
+  .footer-bar {
+    padding: 4px 12px 6px 12px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .date-check {
+    background: #EAE2D3;
+    border: 1px solid #C8BDA8;
+    border-left: 3px solid #B91C1C;
+    padding: 2.5px 7px;
+    font-size: 7.5px;
+    line-height: 1.25;
+    color: #1E293B;
+    border-radius: 2px;
+  }
+  .date-check strong {
+    color: #991B1B;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+  }
+  .legend-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0F2942;
+    color: #E2E8F0;
+    padding: 3px 8px;
+    border-radius: 2px;
+    font-size: 7.4px;
+  }
+  .legend-pills {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .legend-right {
+    font-weight: 700;
+    color: #FBBF24;
+    letter-spacing: 0.2px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 1. MASTHEAD -->
+  <header class="masthead">
+    <div class="mast-top">
+      <div class="mast-eyebrow">ONE DAY · ONE PAGE · THE WORLD'S NEWS OF</div>
+      <div class="mast-meta">40 STORIES · 6 CONTINENTS · ALL DATED 4 DEC · TIMES UTC</div>
+    </div>
+    <h1 class="mast-title">Friday 4 December 2026</h1>
+    <div class="mast-kicker">US F-16 downed near Hormuz · Kyiv mourns 13, 2 killed late · AI-stock rout: KOSPI −5%, Nvidia −7.8% · US jobs −6,000 · RBI hikes to 6% · Papua toll 62</div>
+  </header>
+
+  <!-- 2. KPI STRIP + UTC TIMELINE -->
+  <section class="kpi-strip">
+    <div class="kpi-label"><span>FRIDAY IN</span><span>NUMBERS</span></div>
+    <div class="kpi-card alert">
+      <div class="kpi-val">13+2</div>
+      <div class="kpi-desc">Kyiv mourned; +2 killed Fri eve</div>
+    </div>
+    <div class="kpi-card alert">
+      <div class="kpi-val">62</div>
+      <div class="kpi-desc">Papua riot dead, Polri toll</div>
+    </div>
+    <div class="kpi-card alert">
+      <div class="kpi-val">−5.0%</div>
+      <div class="kpi-desc">Seoul KOSPI; Nvidia −7.8%</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">−6,000</div>
+      <div class="kpi-desc">US Nov payrolls vs +90K</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">6.00%</div>
+      <div class="kpi-desc">India RBI repo, +0.50 pt</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">41.7°C</div>
+      <div class="kpi-desc">Sydney summer peak heat</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">5½–3½</div>
+      <div class="kpi-desc">Sindarov leads Chess G9</div>
+    </div>
+  </section>
+
+  <div class="timeline-bar">
+    <div class="tl-row">
+      <span class="tl-head">UTC 4 DEC:</span>
+      <span class="tl-item"><strong>01:04</strong> Riyadh intercept</span><span class="tl-sep">|</span>
+      <span class="tl-item"><strong>04:30</strong> RBI 6.00%</span><span class="tl-sep">|</span>
+      <span class="tl-item"><strong>06:30</strong> KOSPI −5.01%</span><span class="tl-sep">|</span>
+      <span class="tl-item"><strong>13:30</strong> US payrolls −6K</span><span class="tl-sep">|</span>
+      <span class="tl-item"><strong>14:00</strong> Chess G9 draw</span><span class="tl-sep">|</span>
+      <span class="tl-item"><strong>~15:00</strong> SpaceX Chorus</span><span class="tl-sep">|</span>
+      <span class="tl-item"><strong>~19:00</strong> TSMC $100bn</span><span class="tl-sep">|</span>
+      <span class="tl-item"><strong>Eve</strong> Kyiv strikes</span>
+    </div>
+  </div>
+
+  <!-- 3. ROW 1: THREE HERO CARDS (1-3) -->
+  <section class="hero-grid">
+    <!-- HERO 1 -->
+    <article class="hero-card">
+      <svg class="hero-art" viewBox="0 0 328 92" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1E293B"/>
+            <stop offset="55%" stop-color="#C2410C"/>
+            <stop offset="100%" stop-color="#FBBF24"/>
+          </linearGradient>
+          <linearGradient id="sea1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0C4A6E"/>
+            <stop offset="100%" stop-color="#082F49"/>
+          </linearGradient>
+        </defs>
+        <rect width="328" height="60" fill="url(#sky1)"/>
+        <circle cx="244" cy="48" r="14" fill="#FDE68A" opacity="0.85"/>
+        <!-- Distant Oman & Iran headlands -->
+        <path d="M0 60 L0 44 L44 48 L88 56 L124 60 Z" fill="#1E1B18" opacity="0.78"/>
+        <path d="M226 60 L264 52 L302 45 L328 49 L328 60 Z" fill="#0F172A" opacity="0.85"/>
+        <rect y="58" width="328" height="34" fill="url(#sea1)"/>
+        <!-- Sea ripples -->
+        <path d="M18 70 H62 M95 82 H152 M248 76 H298" stroke="#38BDF8" stroke-width="1" opacity="0.45"/>
+        <!-- Smoke trail & diving F-16 -->
+        <path d="M54 16 Q102 30 138 64" fill="none" stroke="#1F2937" stroke-width="4" stroke-dasharray="5 3" opacity="0.75"/>
+        <path d="M54 16 Q102 30 138 64" fill="none" stroke="#F97316" stroke-width="1.8" opacity="0.9"/>
+        <g transform="translate(132,54) rotate(36) scale(1.25)">
+          <polygon points="0,-3 18,0 0,3 -4,0" fill="#64748B"/>
+          <polygon points="3,-3 7,-9 11,-2" fill="#475569"/>
+          <polygon points="3,3 7,9 11,2" fill="#475569"/>
+          <circle cx="-3" cy="0" r="3" fill="#FB923C"/>
+        </g>
+        <!-- Parachute & pilot -->
+        <path d="M178 24 C178 13, 198 13, 198 24 Z" fill="#F97316" stroke="#FFFFFF" stroke-width="0.8"/>
+        <path d="M183 24 L188 37 M193 24 L188 37 M188 24 L188 37" stroke="#F8FAFC" stroke-width="0.7"/>
+        <circle cx="188" cy="39" r="2.2" fill="#FDE047"/>
+        <!-- US Uncrewed Rescue Drone Boat -->
+        <path d="M214 73 L268 73 L278 67 L224 67 Z" fill="#334155" stroke="#94A3B8" stroke-width="0.8"/>
+        <rect x="236" y="61" width="14" height="6" fill="#0F172A"/>
+        <line x1="244" y1="61" x2="244" y2="53" stroke="#38BDF8" stroke-width="1.2"/>
+        <circle cx="244" cy="52" r="2" fill="#22D3EE"/>
+        <path d="M268 74 L298 76 L272 78 Z" fill="#E0F2FE" opacity="0.75"/>
+        <!-- Badges -->
+        <circle cx="16" cy="15" r="10" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.5"/>
+        <text x="16" y="19" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">1</text>
+        <rect x="242" y="6" width="80" height="15" rx="2.5" fill="#0B162C" fill-opacity="0.88" stroke="#FBBF24" stroke-width="0.8"/>
+        <text x="282" y="16" text-anchor="middle" fill="#FDE68A" font-size="7.5" font-weight="800" letter-spacing="0.4">PILOT RESCUED</text>
+      </svg>
+      <div class="hero-body">
+        <div>
+          <div class="card-kicker">IRAN WAR · HORMUZ</div>
+          <h2 class="hero-hed">US F-16 downed near Strait of Hormuz</h2>
+          <p class="hero-deck">Jet went down off Oman; pilot ejected and was rescued by an uncrewed US drone boat, Trump confirmed.</p>
+        </div>
+        <div class="card-foot">
+          <span class="card-src">Fri 4 Dec · USAF · CBS · Reuters</span>
+          <span class="badge b-official">OFFICIAL</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- HERO 2 -->
+    <article class="hero-card">
+      <svg class="hero-art" viewBox="0 0 328 92" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#070E1F"/>
+            <stop offset="100%" stop-color="#1E3A8A"/>
+          </linearGradient>
+        </defs>
+        <rect width="328" height="92" fill="url(#sky2)"/>
+        <!-- Incoming evening ballistic streaks + defense intercept -->
+        <line x1="252" y1="4" x2="212" y2="38" stroke="#EF4444" stroke-width="2.2"/>
+        <line x1="294" y1="12" x2="262" y2="43" stroke="#EF4444" stroke-width="1.6" opacity="0.8"/>
+        <circle cx="212" cy="38" r="5.5" fill="#FB923C" opacity="0.9"/>
+        <path d="M168 62 Q188 45 212 38" fill="none" stroke="#93C5FD" stroke-width="1.3" stroke-dasharray="3 2"/>
+        <!-- Kyiv skyline silhouette (Motherland Monument & domes) -->
+        <path d="M0 92 L0 64 L22 64 L22 52 L38 52 L38 66 L54 66 L54 44 L70 44 L70 68 L94 68 L94 56 L112 56 L112 72 L248 72 L248 54 L268 54 L268 64 L290 64 L290 48 L308 48 L308 66 L328 66 L328 92 Z" fill="#0B162C"/>
+        <!-- Cathedral dome & Motherland spire -->
+        <ellipse cx="142" cy="64" rx="10" ry="7" fill="#0B162C"/>
+        <line x1="142" y1="57" x2="142" y2="51" stroke="#FBBF24" stroke-width="1.2"/>
+        <polygon points="184,72 187,32 190,72" fill="#0B162C"/>
+        <line x1="187" y1="32" x2="187" y2="22" stroke="#94A3B8" stroke-width="1.5"/>
+        <!-- Half-mast Ukrainian Flag -->
+        <line x1="82" y1="22" x2="82" y2="88" stroke="#E2E8F0" stroke-width="2"/>
+        <rect x="83" y="42" width="32" height="10" fill="#2563EB"/>
+        <rect x="83" y="52" width="32" height="10" fill="#FACC15"/>
+        <path d="M83 42 L91 42 L83 47 Z" fill="#000000" opacity="0.65"/>
+        <!-- Warm memorial candles in foreground -->
+        <g transform="translate(120,76)">
+          <circle cx="2.5" cy="4" r="5.5" fill="#F59E0B" opacity="0.28"/><rect x="0" y="6" width="5" height="10" fill="#F8FAFC"/><ellipse cx="2.5" cy="4" rx="2" ry="3.2" fill="#F59E0B"/>
+          <circle cx="16.5" cy="6" r="5" fill="#FBBF24" opacity="0.28"/><rect x="14" y="8" width="5" height="8" fill="#F8FAFC"/><ellipse cx="16.5" cy="6" rx="2" ry="3" fill="#FBBF24"/>
+          <circle cx="30.5" cy="3" r="5.8" fill="#F59E0B" opacity="0.3"/><rect x="28" y="5" width="5" height="11" fill="#F8FAFC"/><ellipse cx="30.5" cy="3" rx="2.1" ry="3.3" fill="#F59E0B"/>
+          <circle cx="44.5" cy="5" r="5" fill="#FDE047" opacity="0.28"/><rect x="42" y="7" width="5" height="9" fill="#F8FAFC"/><ellipse cx="44.5" cy="5" rx="2" ry="3" fill="#FDE047"/>
+          <circle cx="58.5" cy="4" r="5.5" fill="#F59E0B" opacity="0.28"/><rect x="56" y="6" width="5" height="10" fill="#F8FAFC"/><ellipse cx="58.5" cy="4" rx="2" ry="3.2" fill="#F59E0B"/>
+        </g>
+        <!-- Badges -->
+        <circle cx="16" cy="15" r="10" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.5"/>
+        <text x="16" y="19" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">2</text>
+        <rect x="234" y="6" width="88" height="15" rx="2.5" fill="#0B162C" fill-opacity="0.88" stroke="#FBBF24" stroke-width="0.8"/>
+        <text x="278" y="16" text-anchor="middle" fill="#FDE68A" font-size="7.3" font-weight="800" letter-spacing="0.4">DAY OF MOURNING</text>
+      </svg>
+      <div class="hero-body">
+        <div>
+          <div class="card-kicker">UKRAINE · WAR</div>
+          <h2 class="hero-hed">Kyiv mourns 13 killed; new missiles kill 2</h2>
+          <p class="hero-deck">Half-mast flags honoured 13 killed 2–3 Dec before Friday evening ballistic strikes killed at least 2 near Suspilne.</p>
+        </div>
+        <div class="card-foot">
+          <span class="card-src">Fri 4 Dec · Kyiv City Admin · Kyiv Post</span>
+          <span class="badge b-confirmed">CONFIRMED</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- HERO 3 -->
+    <article class="hero-card">
+      <svg class="hero-art" viewBox="0 0 328 92" xmlns="http://www.w3.org/2000/svg">
+        <rect width="328" height="92" fill="#081326"/>
+        <!-- Subtle chart grid -->
+        <g stroke="#1E3A5F" stroke-width="0.8">
+          <line x1="0" y1="26" x2="328" y2="26"/>
+          <line x1="0" y1="48" x2="328" y2="48"/>
+          <line x1="0" y1="70" x2="328" y2="70"/>
+          <line x1="109" y1="22" x2="109" y2="92"/>
+          <line x1="218" y1="22" x2="218" y2="92"/>
+        </g>
+        <!-- Column 1: KOSPI -->
+        <text x="56" y="34" text-anchor="middle" fill="#CBD5E1" font-size="8" font-weight="700">KOSPI</text>
+        <text x="56" y="47" text-anchor="middle" fill="#F87171" font-size="13" font-weight="800">−5.0%</text>
+        <polyline points="12,54 32,56 46,64 62,62 78,76 98,84" fill="none" stroke="#EF4444" stroke-width="2.4"/>
+        <polygon points="12,54 32,56 46,64 62,62 78,76 98,84 98,90 12,90" fill="#EF4444" opacity="0.22"/>
+        <!-- Column 2: NVIDIA -->
+        <text x="164" y="34" text-anchor="middle" fill="#CBD5E1" font-size="8" font-weight="700">NVIDIA</text>
+        <text x="164" y="47" text-anchor="middle" fill="#EF4444" font-size="13" font-weight="800">−7.8%</text>
+        <polyline points="120,52 138,53 152,68 172,72 190,82 208,87" fill="none" stroke="#F87171" stroke-width="2.4"/>
+        <polygon points="120,52 138,53 152,68 172,72 190,82 208,87 208,90 120,90" fill="#EF4444" opacity="0.28"/>
+        <!-- Column 3: NASDAQ -->
+        <text x="272" y="34" text-anchor="middle" fill="#CBD5E1" font-size="8" font-weight="700">NASDAQ</text>
+        <text x="272" y="47" text-anchor="middle" fill="#FB923C" font-size="13" font-weight="800">−2.4%</text>
+        <polyline points="228,55 246,58 264,61 284,67 316,74" fill="none" stroke="#FB923C" stroke-width="2.4"/>
+        <polygon points="228,55 246,58 264,61 284,67 316,74 316,90 228,90" fill="#FB923C" opacity="0.2"/>
+        <!-- Badges -->
+        <circle cx="16" cy="15" r="10" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.5"/>
+        <text x="16" y="19" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">3</text>
+        <rect x="254" y="6" width="68" height="15" rx="2.5" fill="#B91C1C" stroke="#FCA5A5" stroke-width="0.8"/>
+        <text x="288" y="16" text-anchor="middle" fill="#FFFFFF" font-size="7.5" font-weight="800" letter-spacing="0.4">AI SHOCK</text>
+      </svg>
+      <div class="hero-body">
+        <div>
+          <div class="card-kicker">MARKETS · AI TECH</div>
+          <h2 class="hero-hed">AI-stock rout wipes Seoul to Wall Street</h2>
+          <p class="hero-deck">WSJ report of ~20% OpenAI revenue miss triggered KOSPI −5.01% sidecars, Nvidia −7.8% (10-Q delay), Nasdaq −2.4%.</p>
+        </div>
+        <div class="card-foot">
+          <span class="card-src">Fri 4 Dec · KRX · WSJ · Nasdaq</span>
+          <span class="badge b-confirmed">CONFIRMED</span>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 4. ROWS 2-3: TWELVE SECONDARY CARDS (4-15) -->
+  <section class="sec-grid">
+    <!-- 4 PAPUA -->
+    <article class="sec-card">
+      <svg class="sec-art" viewBox="0 0 160 52" xmlns="http://www.w3.org/2000/svg">
+        <rect width="160" height="52" fill="#451A1A"/>
+        <path d="M0 52 L0 30 Q35 16 74 28 Q118 14 160 26 L160 52 Z" fill="#7F1D1D"/>
+        <circle cx="52" cy="24" r="11" fill="#F97316" opacity="0.55"/>
+        <circle cx="64" cy="20" r="9" fill="#9CA3AF" opacity="0.55"/>
+        <circle cx="80" cy="25" r="12" fill="#6B7280" opacity="0.6"/>
+        <rect x="25" y="40" width="110" height="12" fill="#1F2937"/>
+        <line x1="25" y1="40" x2="135" y2="40" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <circle cx="12" cy="12" r="8" fill="#0F2942" stroke="#FFFFFF" stroke-width="1.2"/><text x="12" y="15" text-anchor="middle" fill="#FFF" font-size="8.5" font-weight="800">4</text>
+        <rect x="104" y="4" width="52" height="12" rx="2" fill="#0B162C" fill-opacity="0.88"/><text x="130" y="12.5" text-anchor="middle" fill="#FCA5A5" font-size="6.8" font-weight="800">62 DEAD</text>
+      </svg>
+      <div class="sec-body">
+        <div>
+          <div class="sec-kicker">INDONESIA · PAPUA</div>
+          <h3 class="sec-hed">Papua riot toll rises to 62 dead, 69 hurt</h3>
+          <p class="sec-deck">Polri updated Friday toll across Wamena, Jayapura and Paniai; over 11,000 displaced.</p>
+        </div>
+        <div class="card-foot"><span class="card-src">Polri · Jubi</span><span class="badge b-official">OFFICIAL</span></div>
+      </div>
+    </article>
+
+    <!-- 5 US JOBS -->
+    <article class="sec-card">
+      <svg class="sec-art" viewBox="0 0 160 52" xmlns="http://www.w3.org/2000/svg">
+        <rect width="160" height="52" fill="#0F2942"/>
+        <line x1="12" y1="36" x2="148" y2="36" stroke="#94A3B8" stroke-width="1"/>
+        <rect x="28" y="21" width="18" height="15" fill="#38BDF8"/>
+        <rect x="56" y="18" width="18" height="18" fill="#38BDF8"/>
+        <rect x="84" y="24" width="18" height="12" fill="#60A5FA"/>
+        <rect x="114" y="36" width="18" height="11" fill="#EF4444"/>
+        <text x="123" y="32" text-anchor="middle" fill="#FCA5A5" font-size="8.5" font-weight="800">−6K</text>
+        <circle cx="12" cy="12" r="8" fill="#0F2942" stroke="#FFFFFF" stroke-width="1.2"/><text x="12" y="15" text-anchor="middle" fill="#FFF" font-size="8.5" font-weight="800">5</text>
+        <rect x="112" y="4" width="44" height="12" rx="2" fill="#B91C1C"/><text x="134" y="12.5" text-anchor="middle" fill="#FFF" font-size="6.8" font-weight="800">−6,000</text>
+      </svg>
+      <div class="sec-body">
+        <div>
+          <div class="sec-kicker">USA · JOBS</div>
+          <h3 class="sec-hed">US payrolls shrink by 6,000 in Nov.</h3>
+          <p class="sec-deck">Contracted vs +90K expected; unemployment ticked down to 4.0%.</p>
+        </div>
+        <div class="card-foot"><span class="card-src">BLS · Reuters</span><span class="badge b-official">OFFICIAL</span></div>
+      </div>
+    </article>
+
+    <!-- 6 INDIA RBI -->
+    <article class="sec-card">
+      <svg class="sec-art" viewBox="0 0 160 52" xmlns="http://www.w3.org/2000/svg">
+        <rect width="160" height="52" fill="#132A46"/>
+        <polyline points="22,42 54,42 54,32 88,32 88,22 124,22" fill="none" stroke="#FBBF24" stroke-width="2.5"/>
+        <polygon points="124,17 134,22 124,27" fill="#FBBF24"/>
+        <text x="38" y="36" text-anchor="middle" fill="#94A3B8" font-size="7.5" font-weight="700">5.50%</text>
+        <text x="116" y="43" text-anchor="middle" fill="#34D399" font-size="11" font-weight="800">₹ 6.00%</text>
+        <circle cx="12" cy="12" r="8" fill="#0F2942" stroke="#FFFFFF" stroke-width="1.2"/><text x="12" y="15" text-anchor="middle" fill="#FFF" font-size="8.5" font-weight="800">6</text>
+        <rect x="96" y="4" width="60" height="12" rx="2" fill="#0B162C" fill-opacity="0.88"/><text x="126" y="12.5" text-anchor="middle" fill="#FDE68A" font-size="6.4" font-weight="800">+0.50 PT HIKE</text>
+      </svg>
+      <div class="sec-body">
+        <div>
+          <div class="sec-kicker">INDIA · ECONOMY</div>
+          <h3 class="sec-hed">RBI hikes repo rate +0.50 pt to 6.00%</h3>
+          <p class="sec-deck">Surprise tightening from 5.50% to curb sticky retail inflation.</p>
+        </div>
+        <div class="card-foot"><span class="card-src">RBI · Reuters</span><span class="badge b-official">OFFICIAL</span></div>
+      </div>
+    </article>
+
+    <!-- 7 TUNISIA BOAT -->
+    <article class="sec-card">
+      <svg class="sec-art" viewBox="0 0 160 52" xmlns="http://www.w3.org/2000/svg">
+        <rect width="160" height="52" fill="#082F49"/>
+        <polygon points="18,10 120,38 92,46" fill="#FEF08A" opacity="0.22"/>
+        <path d="M58 34 L98 24 L94 37 L63 40 Z" fill="#1E293B" stroke="#94A3B8" stroke-width="0.8"/>
+        <path d="M0 40 Q25 34 50 40 T100 40 T160 40 L160 52 L0 52 Z" fill="#0C4A6E"/>
+        <path d="M0 46 Q25 41 50 46 T100 46 T160 46" fill="none" stroke="#38BDF8" stroke-width="1.2"/>
+        <circle cx="12" cy="12" r="8" fill="#0F2942" stroke="#FFFFFF" stroke-width="1.2"/><text x="12" y="15" text-anchor="middle" fill="#FFF" font-size="8.5" font-weight="800">7</text>
+        <rect x="104" y="4" width="52" height="12" rx="2" fill="#0B162C" fill-opacity="0.88"/><text x="130" y="12.5" text-anchor="middle" fill="#FCA5A5" font-size="6.8" font-weight="800">23 DEAD</text>
+      </svg>
+      <div class="sec-body">
+        <div>
+          <div class="sec-kicker">TUNISIA · MIGRATION</div>
+          <h3 class="sec-hed">Migrant boat sinks off Mahdia; 23 dead</h3>
+          <p class="sec-deck">Four children among dead; coast guard rescued 14–15 survivors.</p>
+        </div>
+        <div class="card-foot"><span class="card-src">AFP · Al Jazeera</span><span class="badge b-confirmed">CONFIRMED</span></div>
+      </div>
+    </article>
+
+    <!-- 8 HORMUZ MINES -->
+    <article class="sec-card">
+      <svg class="sec-art" viewBox="0 0 160 52" xmlns="http://www.w3.org/2000/svg">
+        <rect width="160" height="52" fill="#1E293B"/>
+        <circle cx="80" cy="30" r="19" fill="none" stroke="#F59E0B" stroke-width="1" stroke-dasharray="3 2"/>
+        <!-- Spiked sea mine -->
+        <circle cx="80" cy="30" r="8" fill="#0F172A" stroke="#EF4444" stroke-width="1.2"/>
+        <path d="M80 18 V42 M68 30 H92 M72 22 L88 38 M88 22 L72 38" stroke="#EF4444" stroke-width="1.4"/>
+        <!-- Distant tanker silhouettes -->
+        <path d="M18 42 H44 L47 38 H22 Z" fill="#64748B"/>
+        <path d="M112 42 H142 L145 38 H116 Z" fill="#64748B"/>
+        <circle cx="12" cy="12" r="8" fill="#0F2942" stroke="#FFFFFF" stroke-width="1.2"/><text x="12" y="15" text-anchor="middle" fill="#FFF" font-size="8.5" font-weight="800">8</text>
+        <rect x="94" y="4" width="62" height="12" rx="2" fill="#B91C1C"/><text x="125" y="12.5" text-anchor="middle" fill="#FFF" font-size="6.5" font-weight="800">UNVERIFIED</text>
+      </svg>
+      <div class="sec-body">
+        <div>
+          <div class="sec-kicker">IRAN · HORMUZ</div>
+          <h3 class="sec-hed">Iran says 3 tankers hit sea mines</h3>
+          <p class="sec-deck">IRGC claimed overnight hits; no vessels named or independently verified.</p>
+        </div>
+        <div class="card-foot"><span class="card-src">IRGC · Reuters</span><span class="badge b-claim">CLAIM</span></div>
+      </div>
+    </article>
+
+    <!-- 9 SAROV NUCLEAR -->
+    <article class="sec-card">
+      <svg class="sec-art" viewBox="0 0 160 52" xmlns="http://www.w3.org/2000/svg">
+        <rect width="160" height="52" fill="#1F2937"/>
+        <rect x="26" y="30" width="68" height="22" fill="#475569"/>
+        <rect x="42" y="20" width="12" height="10" fill="#64748B"/>
+        <circle cx="76" cy="24" r="10" fill="#EA580C" opacity="0.85"/>
+        <circle cx="80" cy="20" r="6" fill="#FDE047" opacity="0.85"/>
+        <!-- Radiation trefoil inside green no-leak circle -->
+        <circle cx="128" cy="34" r="12" fill="#064E3B" stroke="#34D399" stroke-width="1.2"/>
+        <circle cx="128" cy="34" r="2.2" fill="#FBBF24"/>
+        <path d="M128 34 L123 26 A8 8 0 0 1 133 26 Z M128 34 L136 35 A8 8 0 0 1 131 42 Z M128 34 L125 42 A8 8 0 0 1 120 35 Z" fill="#FBBF24"/>
+        <circle cx="12" cy="12" r="8" fill="#0F2942" stroke="#FFFFFF" stroke-width="1.2"/><text x="12" y="15" text-anchor="middle" fill="#FFF" font-size="8.5" font-weight="800">9</text>
+        <rect x="102" y="4" width="54" height="12" rx="2" fill="#0B162C" fill-opacity="0.88"/><text x="129" y="12.5" text-anchor="middle" fill="#FDE68A" font-size="6.8" font-weight="800">5 KILLED</text>
+      </svg>
+      <div class="sec-body">
+        <div>
+          <div class="sec-kicker">RUSSIA · NUCLEAR</div>
+          <h3 class="sec-hed">Blast at Sarov nuclear center kills 5</h3>
+          <p class="sec-deck">Gunpowder charge blast at research shop; officials report no radiation leak.</p>
+        </div>
+        <div class="card-foot"><span class="card-src">Reuters · AP</span><span class="badge b-reported">REPORTED</span></div>
+      </div>
+    </article>
+
+    <!-- 10 SHIVELUCH VOLCANO -->
+    <article class="sec-card">
+      <svg class="sec-art" viewBox="0 0 160 52" xmlns="http://www.w3.org/2000/svg">
+        <rect width="160" height="52" fill="#1E293B"/>
+        <path d="M62 28 Q75 10 92 6 Q116 4 128 16 Q114 26 98 28 Z" fill="#64748B"/>
+        <path d="M68 28 Q80 14 96 10 Q112 10 116 20 Q100 26 86 28 Z" fill="#94A3B8"/>
+        <polygon points="36,52 72,28 88,28 124,52" fill="#334155"/>
+        <polygon points="62,36 72,28 88,28 96,36 80,32" fill="#F8FAFC"/>
+        <polygon points="75,28 80,22 85,28" fill="#EF4444"/>
+        <circle cx="12" cy="12" r="8" fill="#0F2942" stroke="#FFFFFF" stroke-width="1.2"/><text x="12" y="15" text-anchor="middle" fill="#FFF" font-size="8" font-weight="800">10</text>
+        <rect x="96" y="4" width="60" height="12" rx="2" fill="#0B162C" fill-opacity="0.88"/><text x="126" y="12.5" text-anchor="middle" fill="#FDE68A" font-size="6.6" font-weight="800">10 KM ASH</text>
+      </svg>
+      <div class="sec-body">
+        <div>
+          <div class="sec-kicker">RUSSIA · KAMCHATKA</div>
+          <h3 class="sec-hed">Shiveluch volcano sends ash 10 km</h3>
+          <p class="sec-deck">Explosive Far East eruption after seismic swarm; aviation alert issued.</p>
+        </div>
+        <div class="card-foot"><span class="card-src">KVERT · USGS</span><span class="badge b-confirmed">CONFIRMED</span></div>
+      </div>
+    </article>
+
+    <!-- 11 YOON SENTENCE -->
+    <article class="sec-card">
+      <svg class="sec-art" viewBox="0 0 160 52" xmlns="http://www.w3.org/2000/svg">
+        <rect width="160" height="52" fill="#172554"/>
+        <!-- Scales of justice -->
+        <line x1="48" y1="16" x2="48" y2="46" stroke="#FBBF24" stroke-width="2"/>
+        <line x1="30" y1="22" x2="66" y2="22" stroke="#FBBF24" stroke-width="1.8"/>
+        <path d="M24 34 H36 L30 22 Z M60 34 H72 L66 22 Z" fill="none" stroke="#FDE68A" stroke-width="1"/>
+        <text x="115" y="33" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">30 → 23</text>
+        <text x="115" y="43" text-anchor="middle" fill="#93C5FD" font-size="7" font-weight="700">YEARS</text>
+        <circle cx="12" cy="12" r="8" fill="#0F2942" stroke="#FFFFFF" stroke-width="1.2"/><text x="12" y="15" text-anchor="middle" fill="#FFF" font-size="8" font-weight="800">11</text>
+        <rect x="98" y="4" width="58" height="12" rx="2" fill="#0B162C" fill-opacity="0.88"/><text x="127" y="12.5" text-anchor="middle" fill="#FDE68A" font-size="6.8" font-weight="800">23 YEARS</text>
+      </svg>
+      <div class="sec-body">
+        <div>
+          <div class="sec-kicker">S. KOREA · COURTS</div>
+          <h3 class="sec-hed">Yoon's sentence cut from 30 to 23 yrs</h3>
+          <p class="sec-deck">Seoul High Court trimmed ex-president's term in martial-law drone case.</p>
+        </div>
+        <div class="card-foot"><span class="card-src">Seoul HC · Yonhap</span><span class="badge b-official">OFFICIAL</span></div>
+      </div>
+    </article>
+
+    <!-- 12 BOLTON -->
+    <article class="sec-card">
+      <svg class="sec-art" viewBox="0 0 160 52" xmlns="http://www.w3.org/2000/svg">
+        <rect width="160" height="52" fill="#27272A"/>
+        <!-- Dossier + Gavel -->
+        <rect x="26" y="18" width="44" height="28" rx="2" fill="#E5E7EB"/>
+        <rect x="30" y="25" width="36" height="8" fill="#DC2626"/>
+        <text x="48" y="31.5" text-anchor="middle" fill="#FFFFFF" font-size="5.5" font-weight="800">CLASSIFIED</text>
+        <g transform="translate(106,30) rotate(-25)">
+          <rect x="-12" y="-5" width="24" height="10" rx="2" fill="#D97706"/>
+          <rect x="-2" y="5" width="4" height="18" fill="#B45309"/>
+        </g>
+        <circle cx="12" cy="12" r="8" fill="#0F2942" stroke="#FFFFFF" stroke-width="1.2"/><text x="12" y="15" text-anchor="middle" fill="#FFF" font-size="8" font-weight="800">12</text>
+        <rect x="96" y="4" width="60" height="12" rx="2" fill="#0B162C" fill-opacity="0.88"/><text x="126" y="12.5" text-anchor="middle" fill="#FCA5A5" font-size="6.8" font-weight="800">6 MONTHS</text>
+      </svg>
+      <div class="sec-body">
+        <div>
+          <div class="sec-kicker">USA · JUSTICE</div>
+          <h3 class="sec-hed">John Bolton gets 6 months in prison</h3>
+          <p class="sec-deck">Sentenced Friday over unlawful retention of classified defense notes.</p>
+        </div>
+        <div class="card-foot"><span class="card-src">DOJ · CBS</span><span class="badge b-confirmed">CONFIRMED</span></div>
+      </div>
+    </article>
+
+    <!-- 13 ITALY STRIKE -->
+    <article class="sec-card">
+      <svg class="sec-art" viewBox="0 0 160 52" xmlns="http://www.w3.org/2000/svg">
+        <rect width="53" height="52" fill="#15803D"/>
+        <rect x="53" width="54" height="52" fill="#E2E8F0"/>
+        <rect x="107" width="53" height="52" fill="#B91C1C"/>
+        <rect x="24" y="28" width="112" height="14" rx="4" fill="#0F172A"/>
+        <rect x="34" y="31" width="16" height="5" fill="#93C5FD"/>
+        <rect x="56" y="31" width="16" height="5" fill="#93C5FD"/>
+        <rect x="78" y="31" width="16" height="5" fill="#93C5FD"/>
+        <rect x="100" y="31" width="16" height="5" fill="#93C5FD"/>
+        <line x1="16" y1="45" x2="144" y2="45" stroke="#475569" stroke-width="2"/>
+        <!-- Stop signal disc -->
+        <circle cx="80" cy="16" r="7" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.2"/>
+        <rect x="75" y="15" width="10" height="2.2" fill="#FFFFFF"/>
+        <circle cx="12" cy="12" r="8" fill="#0F2942" stroke="#FFFFFF" stroke-width="1.2"/><text x="12" y="15" text-anchor="middle" fill="#FFF" font-size="8" font-weight="800">13</text>
+        <rect x="94" y="4" width="62" height="12" rx="2" fill="#0B162C" fill-opacity="0.88"/><text x="125" y="12.5" text-anchor="middle" fill="#FDE68A" font-size="6.5" font-weight="800">24H STRIKE</text>
+      </svg>
+      <div class="sec-body">
+        <div>
+          <div class="sec-kicker">ITALY · LABOUR</div>
+          <h3 class="sec-hed">24-hour general strike halts transit</h3>
+          <p class="sec-deck">Grassroots unions walked out Friday over wages, disrupting flights and rail.</p>
+        </div>
+        <div class="card-foot"><span class="card-src">ANSA · AFP</span><span class="badge b-confirmed">CONFIRMED</span></div>
+      </div>
+    </article>
+
+    <!-- 14 SYDNEY HEATWAVE -->
+    <article class="sec-card">
+      <svg class="sec-art" viewBox="0 0 160 52" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="heat14" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#9A3412"/>
+            <stop offset="100%" stop-color="#F59E0B"/>
+          </linearGradient>
+        </defs>
+        <rect width="160" height="52" fill="url(#heat14)"/>
+        <circle cx="126" cy="22" r="10.5" fill="#FEF08A" opacity="0.9"/>
+        <!-- Sydney Harbour Bridge arch + Opera House shells -->
+        <path d="M62 44 Q88 21 114 44" fill="none" stroke="#431407" stroke-width="1.6"/>
+        <line x1="74" y1="36" x2="74" y2="44" stroke="#431407" stroke-width="0.8"/>
+        <line x1="88" y1="31" x2="88" y2="44" stroke="#431407" stroke-width="0.8"/>
+        <line x1="102" y1="36" x2="102" y2="44" stroke="#431407" stroke-width="0.8"/>
+        <path d="M18 44 Q28 24 40 44 M36 44 Q48 20 64 44 M60 44 Q72 28 82 44" fill="#FFF7ED" stroke="#7C2D12" stroke-width="0.8"/>
+        <rect y="44" width="160" height="8" fill="#0369A1"/>
+        <circle cx="12" cy="12" r="8" fill="#0F2942" stroke="#FFFFFF" stroke-width="1.2"/><text x="12" y="15" text-anchor="middle" fill="#FFF" font-size="8" font-weight="800">14</text>
+        <rect x="106" y="4" width="50" height="12" rx="2" fill="#0B162C" fill-opacity="0.88"/><text x="131" y="12.5" text-anchor="middle" fill="#FDE047" font-size="6.8" font-weight="800">41.7°C</text>
+      </svg>
+      <div class="sec-body">
+        <div>
+          <div class="sec-kicker">AUSTRALIA · WEATHER</div>
+          <h3 class="sec-hed">Sydney hits 41.7°C in first heatwave</h3>
+          <p class="sec-deck">Total fire bans enforced across Greater Sydney as summer heat spikes.</p>
+        </div>
+        <div class="card-foot"><span class="card-src">BoM · Guardian</span><span class="badge b-confirmed">CONFIRMED</span></div>
+      </div>
+    </article>
+
+    <!-- 15 AUSTRIA DRAFT -->
+    <article class="sec-card">
+      <svg class="sec-art" viewBox="0 0 160 52" xmlns="http://www.w3.org/2000/svg">
+        <rect width="160" height="18" fill="#B91C1C"/>
+        <rect y="18" width="160" height="16" fill="#F1F5F9"/>
+        <rect y="34" width="160" height="18" fill="#B91C1C"/>
+        <path d="M20 42 C20 28, 42 26, 46 39 L48 43 L18 43 Z" fill="#1E293B"/>
+        <rect x="54" y="20" width="84" height="20" rx="3" fill="#0B162C" fill-opacity="0.92"/>
+        <text x="96" y="34" text-anchor="middle" fill="#FDE68A" font-size="11" font-weight="800">6 → 9 MOS</text>
+        <circle cx="12" cy="12" r="8" fill="#0F2942" stroke="#FFFFFF" stroke-width="1.2"/><text x="12" y="15" text-anchor="middle" fill="#FFF" font-size="8" font-weight="800">15</text>
+        <rect x="92" y="4" width="64" height="12" rx="2" fill="#0B162C" fill-opacity="0.88"/><text x="124" y="12.5" text-anchor="middle" fill="#FDE68A" font-size="6.2" font-weight="800">DRAFT TERM</text>
+      </svg>
+      <div class="sec-body">
+        <div>
+          <div class="sec-kicker">AUSTRIA · DEFENCE</div>
+          <h3 class="sec-hed">Austria extends draft 6 to 9 months</h3>
+          <p class="sec-deck">Compulsory male service lengthens Jan 2027, citing Russian threats.</p>
+        </div>
+        <div class="card-foot"><span class="card-src">APA · Reuters</span><span class="badge b-official">OFFICIAL</span></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 5. BOTTOM SPLIT: WORLD MAP + MIDNIGHT NAVY BRIEFS PANEL -->
+  <section class="bottom-split">
+    <div class="map-panel">
+      <div class="panel-head">
+        <span class="panel-title">WHERE IT HAPPENED</span>
+        <span class="panel-sub">Pins 1–15 + 16–40 global spread</span>
+      </div>
+      <div class="map-wrap">
+        <svg class="map-svg" viewBox="0 -16 360 230" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+          <!-- Ocean & Graticule (y = (78 - lat) * 1.45, x = lon + 180) -->
+          <rect x="0" y="-20" width="360" height="240" fill="#D8E8F4"/>
+          <g stroke="#BBD2E4" stroke-width="0.6">
+            <line x1="0" y1="11.6" x2="360" y2="11.6"/>
+            <line x1="0" y1="69.6" x2="360" y2="69.6"/>
+            <line x1="0" y1="113.1" x2="360" y2="113.1" stroke-dasharray="3 2"/>
+            <line x1="0" y1="156.6" x2="360" y2="156.6"/>
+            <line x1="90" y1="-20" x2="90" y2="220"/>
+            <line x1="180" y1="-20" x2="180" y2="220"/>
+            <line x1="270" y1="-20" x2="270" y2="220"/>
+          </g>
+          <!-- Continents projected directly from (lat, lon) -->
+          <g fill="#DDD3C0" stroke="#A69982" stroke-width="0.7" stroke-linejoin="round">
+            <!-- North America -->
+            <path d="M12 17.4 L24 10.2 L50 11.6 L70 14.5 L85 8.7 L90 20.3 L102 23.2 L100 36.2 L115 26.1 L125 37.7 L127 44.9 L118 47.9 L113 49.3 L110 53.6 L106 54.1 L104.5 58.0 L104 62.4 L99 68.1 L99.5 76.8 L97 71.0 L91 69.6 L85 71.0 L82.5 76.8 L84 85.5 L90 82.6 L93 82.6 L92 89.9 L97 92.8 L100 100.0 L102 101.5 L97 100.0 L88 92.8 L85 89.9 L75 85.5 L73 78.3 L66 68.1 L70 79.8 L63 66.7 L57 58.0 L55 43.5 L46 31.9 L32 26.1 L20 31.9 L14 26.1 Z"/>
+            <!-- Greenland -->
+            <path d="M110 0.0 L145 -5.8 L162 2.9 L158 11.6 L136 26.1 L127 18.8 L124 7.2 Z"/>
+            <!-- Cuba -->
+            <path d="M95.5 80.5 L100 79.8 L105.5 83.4 L102.5 84.1 Z"/>
+            <!-- South America -->
+            <path d="M106 97.1 L109 95.7 L118 98.6 L126 104.4 L130 111.6 L145 120.3 L141.5 131.9 L137 146.4 L126.5 162.4 L117 172.5 L113 191.4 L110 192.8 L105 178.3 L108 160.9 L109 139.2 L103 130.5 L99 120.3 L100 111.6 L102 101.5 Z"/>
+            <!-- UK & Ireland -->
+            <path d="M175 28.3 L178 29.7 L180.5 36.2 L181.5 39.1 L174.5 40.6 L176.5 34.8 Z"/>
+            <path d="M172.5 33.4 L174 35.5 L170.5 38.4 L170 34.8 Z"/>
+            <!-- Eurasia -->
+            <path d="M171 50.8 L178 50.0 L175.5 44.9 L181.5 40.6 L188.5 35.5 L188.5 30.4 L190.5 33.4 L194 34.8 L201 31.9 L204.5 27.6 L208 25.4 L198.5 27.6 L193 31.9 L190.5 27.6 L185 23.2 L195 14.5 L206 10.2 L213 13.0 L216 18.8 L224 15.9 L238 11.6 L252 7.2 L284 2.9 L310 7.2 L340 11.6 L360 17.4 L355 23.2 L345 27.6 L342 33.4 L336.5 39.1 L336 30.4 L332 24.6 L320 29.0 L321 36.2 L312 50.8 L309 55.1 L309 62.4 L306 60.9 L302 56.5 L300 62.4 L302 69.6 L294 81.2 L288 82.6 L289 95.7 L285 100.0 L281 94.2 L283 104.4 L284 111.2 L279 103.0 L277 89.9 L271 81.2 L261 89.9 L257.5 101.5 L253 84.1 L249 79.8 L242 76.8 L237 74.7 L229 69.6 L231 75.4 L235 78.3 L239.5 81.2 L225 94.2 L223 94.2 L214 72.5 L214 68.1 L216 60.9 L207 59.4 L209 53.6 L208 52.2 L211 45.7 L215 47.9 L219 44.9 L218 49.3 L221 53.6 L209 53.6 L203.5 58.0 L202 54.4 L195 49.3 L193.5 47.1 L198 55.1 L196 58.0 L194 53.6 L189 49.3 L185 50.8 L182 53.6 L174.5 60.2 L171 59.4 Z"/>
+            <!-- Japan, Philippines, Indonesia, Papua -->
+            <path d="M324 47.9 L327 50.8 L324 56.5 L322 62.4 L317 63.8 L313 67.4 L313.5 63.8 L319 59.4 L322 53.6 Z"/>
+            <path d="M301 86.3 L303 92.8 L306 103.0 L302 104.4 L300 95.7 Z"/>
+            <path d="M275 105.1 L284 113.1 L285.5 121.8 L280 116.0 Z"/>
+            <path d="M286 121.8 L294 124.0 L294 125.4 L286 123.2 Z"/>
+            <path d="M297 103.7 L298 111.6 L295 117.5 L290 116.7 L292 108.8 Z"/>
+            <path d="M311 115.3 L321 116.7 L327 123.2 L330 127.6 L323 124.7 L316 124.7 L312 119.0 Z"/>
+            <!-- Africa & Madagascar -->
+            <path d="M174 60.9 L190 59.4 L192 65.2 L195 66.7 L200 68.1 L212.5 67.4 L214.5 72.5 L217 81.2 L223 95.0 L231 95.7 L225 110.2 L220 127.6 L213 150.8 L200 163.1 L198 160.9 L192 139.2 L192 120.3 L189 107.3 L182 105.8 L173 107.3 L165 98.6 L163.5 89.9 L164 78.3 Z"/>
+            <path d="M229.5 130.5 L230 136.3 L227 149.3 L224 149.3 L225 136.3 Z"/>
+            <!-- Australia & NZ -->
+            <path d="M311 130.5 L317 130.5 L316 134.8 L322.5 129.0 L329 142.1 L333.5 153.7 L330 167.5 L321 168.2 L315 162.4 L308 159.5 L298 163.8 L295.5 159.5 L294 145.0 Z"/>
+            <path d="M325 172.5 L328 172.5 L327 176.2 L325.5 175.4 Z"/>
+            <path d="M353 163.8 L358 168.2 L348 179.8 L347 176.9 Z"/>
+          </g>
+
+          <!-- Subtle Continent Labels -->
+          <g fill="#5F7990" font-family="Segoe UI, sans-serif" font-size="5.3" font-weight="700" letter-spacing="0.6" text-anchor="middle">
+            <text x="68" y="34">N. AMERICA</text>
+            <text x="122" y="135">S. AMERICA</text>
+            <text x="196" y="21">EUROPE</text>
+            <text x="195" y="96">AFRICA</text>
+            <text x="275" y="39">ASIA</text>
+            <text x="313" y="148">OCEANIA</text>
+          </g>
+
+          <!-- Briefs 16-39 regional gold dots (exact lat/lon) -->
+          <g fill="#F59E0B" stroke="#0B162C" stroke-width="0.6">
+            <circle cx="182.3" cy="42.2" r="2.1"/><!-- 16/37 Paris, France -->
+            <circle cx="67.9" cy="64.5" r="2.1"/><!-- 17 Arizona -->
+            <circle cx="216.0" cy="62.5" r="2.1"/><!-- 18 Beirut -->
+            <circle cx="225.5" cy="78.5" r="2.1"/><!-- 19 Riyadh -->
+            <circle cx="231.4" cy="61.3" r="2.1"/><!-- 20 Tehran -->
+            <circle cx="213.5" cy="68.0" r="2.1"/><!-- 21 Gaza -->
+            <circle cx="208.8" cy="116.7" r="2.1"/><!-- 22 DR Congo -->
+            <circle cx="227.0" cy="140.5" r="2.1"/><!-- 23 Madagascar -->
+            <circle cx="249.3" cy="53.2" r="2.1"/><!-- 24 Uzbekistan -->
+            <circle cx="100.5" cy="81.5" r="2.1"/><!-- 25 Cuba -->
+            <circle cx="294.2" cy="80.8" r="2.1"/><!-- 26 Hong Kong -->
+            <circle cx="319.5" cy="61.0" r="2.1"/><!-- 27 Kobe Japan -->
+            <circle cx="308.0" cy="75.1" r="2.1"/><!-- 28 Okinawa -->
+            <circle cx="316.0" cy="158.0" r="2.1"/><!-- 29 Australia -->
+            <circle cx="302.0" cy="92.0" r="2.1"/><!-- 30 Philippines -->
+            <circle cx="123.8" cy="163.1" r="2.1"/><!-- 31 Uruguay -->
+            <circle cx="103.5" cy="108.2" r="2.1"/><!-- 32 Colombia -->
+            <circle cx="62.1" cy="64.1" r="2.1"/><!-- 33 Anaheim -->
+            <circle cx="95.0" cy="40.6" r="2.1"/><!-- 34 Canada -->
+            <circle cx="164.0" cy="90.6" r="2.1"/><!-- 35 Senegal -->
+            <circle cx="212.6" cy="112.7" r="2.1"/><!-- 38 Uganda -->
+            <circle cx="99.4" cy="71.8" r="2.1"/><!-- 39 SpaceX FL -->
+          </g>
+
+          <!-- Leader ticks to exact metro/strait anchors -->
+          <g stroke="#0B162C" stroke-width="0.9">
+            <line x1="237.0" y1="75.0" x2="240.5" y2="80.5"/><!-- 1 Hormuz -->
+            <line x1="237.0" y1="75.0" x2="235.0" y2="69.5"/><!-- 8 Hormuz -->
+            <line x1="106.0" y1="54.1" x2="107.0" y2="51.0"/><!-- 3 NY -->
+            <line x1="103.0" y1="56.8" x2="98.5" y2="60.5"/><!-- 12 DC/MD -->
+          </g>
+          <g fill="#B91C1C">
+            <circle cx="237.0" cy="75.0" r="1.6"/>
+            <circle cx="106.0" cy="54.1" r="1.6"/>
+          </g>
+
+          <!-- Numbered Secondary Pins 4-15 (Navy, exact land/region centers) -->
+          <g font-family="Segoe UI, sans-serif" font-weight="800" font-size="6.1" text-anchor="middle" fill="#FFFFFF">
+            <circle cx="317.5" cy="119.0" r="5.3" fill="#0F2942" stroke="#FFF" stroke-width="0.9"/><text x="317.5" y="121.1">4</text>
+            <circle cx="86.0" cy="55.5" r="5.3" fill="#0F2942" stroke="#FFF" stroke-width="0.9"/><text x="86.0" y="57.6">5</text>
+            <circle cx="253.0" cy="85.5" r="5.3" fill="#0F2942" stroke="#FFF" stroke-width="0.9"/><text x="253.0" y="87.6">6</text>
+            <circle cx="190.5" cy="64.0" r="5.3" fill="#0F2942" stroke="#FFF" stroke-width="0.9"/><text x="190.5" y="66.1">7</text>
+            <circle cx="235.0" cy="69.5" r="5.3" fill="#0F2942" stroke="#FFF" stroke-width="0.9"/><text x="235.0" y="71.6">8</text>
+            <circle cx="223.3" cy="33.5" r="5.3" fill="#0F2942" stroke="#FFF" stroke-width="0.9"/><text x="223.3" y="35.6">9</text>
+            <circle cx="340.0" cy="31.0" r="5.3" fill="#0F2942" stroke="#FFF" stroke-width="0.9"/><text x="340.0" y="33.1">10</text>
+            <circle cx="306.0" cy="58.0" r="5.3" fill="#0F2942" stroke="#FFF" stroke-width="0.9"/><text x="306.0" y="60.1">11</text>
+            <circle cx="98.5" cy="60.5" r="5.3" fill="#0F2942" stroke="#FFF" stroke-width="0.9"/><text x="98.5" y="62.6">12</text>
+            <circle cx="193.0" cy="52.5" r="5.3" fill="#0F2942" stroke="#FFF" stroke-width="0.9"/><text x="193.0" y="54.6">13</text>
+            <circle cx="331.0" cy="162.0" r="5.3" fill="#0F2942" stroke="#FFF" stroke-width="0.9"/><text x="331.0" y="164.1">14</text>
+            <circle cx="196.5" cy="41.8" r="5.3" fill="#0F2942" stroke="#FFF" stroke-width="0.9"/><text x="196.5" y="43.9">15</text>
+          </g>
+
+          <!-- Hero Pins 1-3 (Crimson) -->
+          <g font-family="Segoe UI, sans-serif" font-weight="800" font-size="6.8" text-anchor="middle" fill="#FFFFFF">
+            <circle cx="240.5" cy="80.5" r="6.1" fill="#B91C1C" stroke="#FFF" stroke-width="1.1"/><text x="240.5" y="82.9">1</text>
+            <circle cx="210.5" cy="39.9" r="6.1" fill="#B91C1C" stroke="#FFF" stroke-width="1.1"/><text x="210.5" y="42.3">2</text>
+            <circle cx="107.0" cy="51.0" r="6.1" fill="#B91C1C" stroke="#FFF" stroke-width="1.1"/><text x="107.0" y="53.4">3</text>
+          </g>
+        </svg>
+        <div class="map-key">
+          <span class="dot-key"><span class="swatch" style="background:#B91C1C;"></span>1–3 Hero leads</span>
+          <span class="dot-key"><span class="swatch" style="background:#0F2942;"></span>4–15 Cards</span>
+          <span class="dot-key"><span class="swatch" style="background:#F59E0B;"></span>16–40 Briefs</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MIDNIGHT NAVY BRIEFS PANEL (16-40) -->
+    <div class="briefs-panel">
+      <div class="briefs-head">
+        <span class="briefs-title">ALSO ON FRIDAY 4 DECEMBER · 16–40</span>
+        <span class="briefs-sub">Global dispatches · All dated 4 Dec 2026 UTC</span>
+      </div>
+      <div class="briefs-cols">
+        <div class="brief-col">
+          <div class="brief-item"><span class="b-num">16</span><span class="b-loc">Paris</span> · ~40 nations back tanker boardings against Russia's shadow fleet <span class="b-src">(Euronews)</span></div>
+          <div class="brief-item"><span class="b-num">17</span><span class="b-loc">Arizona</span> · TSMC &amp; Trump break ground on 5th fab with $100bn new pledge <span class="b-src">(Reuters)</span></div>
+          <div class="brief-item"><span class="b-num">18</span><span class="b-loc">Beirut</span> · Hezbollah 'Day of Rage' clashes with army; soldiers hurt, arrests made <span class="b-src">(DW)</span></div>
+          <div class="brief-item"><span class="b-num">19</span><span class="b-loc">Riyadh</span> · Saudi defences intercept Houthi missile and drone early Fri <span class="b-src">(SPA)</span></div>
+          <div class="brief-item"><span class="b-num">20</span><span class="b-loc">Tehran</span> · Pakistan PM Sharif attends ECO summit, offers US–Iran talks <span class="b-src">(The Hindu)</span></div>
+          <div class="brief-item"><span class="b-num">21</span><span class="b-loc">Gaza</span> · UN warns fuel halt threatens hospital shutdown within days <span class="b-src">(UN)</span></div>
+          <div class="brief-item"><span class="b-num">22</span><span class="b-loc">DR Congo</span> · South Kivu clashes rage on US-brokered Washington Accord 1-yr mark <span class="b-src">(Xinhua)</span></div>
+          <div class="brief-item"><span class="b-num">23</span><span class="b-loc">Madagascar</span> · Anti-corruption court issues warrants for Rajoelina &amp; Ntsay <span class="b-src">(AA)</span></div>
+          <div class="brief-item"><span class="b-num">24</span><span class="b-loc">Uzbekistan</span> · Saida Mirziyoyeva elected leader of New Uzbekistan Party <span class="b-src">(Al Jazeera)</span></div>
+          <div class="brief-item"><span class="b-num">25</span><span class="b-loc">Cuba</span> · Florida light plane drops pro-democracy leaflets over Havana <span class="b-src">(CBS)</span></div>
+          <div class="brief-item"><span class="b-num">26</span><span class="b-loc">Hong Kong</span> · Ex-husband &amp; in-laws get life for Abby Choi murder <span class="b-src">(CBS)</span></div>
+          <div class="brief-item"><span class="b-num">27</span><span class="b-loc">Japan</span> · Kobe court validates same-sex marriage registered in France <span class="b-src">(Japan Times)</span></div>
+          <div class="brief-item"><span class="b-num">28</span><span class="b-loc">Okinawa</span> · US Forces tighten midnight–5 am off-base bar curfew <span class="b-src">(CNN)</span></div>
+        </div>
+        <div class="brief-col">
+          <div class="brief-item"><span class="b-num">29</span><span class="b-loc">Australia</span> · Woolworths shuts Rewards app after 14m-record cyber breach <span class="b-src">(Guardian)</span></div>
+          <div class="brief-item"><span class="b-num">30</span><span class="b-loc">Philippines</span> · VP Sara Duterte testifies; impeachment verdict set 17 Dec <span class="b-src">(Al Jazeera)</span></div>
+          <div class="brief-item"><span class="b-num">31</span><span class="b-loc">Uruguay</span> · Milei takes Mercosur chair as Lula warns over unilateral deals <span class="b-src">(El País)</span></div>
+          <div class="brief-item"><span class="b-num">32</span><span class="b-loc">Colombia</span> · Suspects arrested over FARC-linked Cali radio station blasts <span class="b-src">(Al Jazeera)</span></div>
+          <div class="brief-item"><span class="b-num">33</span><span class="b-loc">Anaheim</span> · 3,000 Disneyland hotel &amp; bakery staff vote 98% strike auth <span class="b-src">(LAist)</span></div>
+          <div class="brief-item"><span class="b-num">34</span><span class="b-loc">Canada</span> · Economy adds 23,900 Nov jobs, unemployment drops to 6.4% <span class="b-src">(StatCan)</span></div>
+          <div class="brief-item"><span class="b-num">35</span><span class="b-loc">Senegal</span> · Atlantic boat wreck off Mauritania leaves heavy migrant toll <span class="b-src">(IOM)</span></div>
+          <div class="brief-item"><span class="b-num">36</span><span class="b-loc">Markets</span> · Bitcoin drops below $50K ($47.5K–$50.5K low) on quantum alert <span class="b-src">(IG)</span></div>
+          <div class="brief-item"><span class="b-num">37</span><span class="b-loc">France</span> · Swedish author Andreas Malm deported ahead of Sorbonne talk <span class="b-src">(Guardian)</span></div>
+          <div class="brief-item"><span class="b-num">38</span><span class="b-loc">Uganda</span> · Kampala holds Chameleone tribute; 4 Dec named in his honour <span class="b-src">(Monitor)</span></div>
+          <div class="brief-item"><span class="b-num">39</span><span class="b-loc">Space</span> · SpaceX Falcon 9 lifts Canada's MDA Chorus radar sats from Florida <span class="b-src">(SpaceflightNow)</span></div>
+          <div class="brief-item"><span class="b-num">40</span><span class="b-loc">Chess &amp; Faith</span> · Sindarov leads 5½–3½ in G9 draw; Hanukkah begins at sundown <span class="b-src">(FIDE)</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FOOTER AUDIT & LEGEND -->
+  <footer class="footer-bar">
+    <div class="date-check">
+      <strong>DATE CHECK · NOT 4 DEC UTC, LEFT OUT:</strong> United Fidelity Bank FDIC closure (27 Nov) · Edmundo González Caracas arrival (3 Dec) · Jensen Huang Senate hearing (3 Dec) · Kim Jong Un departs China by train (3 Dec UTC) · Initial Kyiv strikes (2–3 Dec; Fri mourning &amp; evening strike shown).
+    </div>
+    <div class="legend-row">
+      <div class="legend-pills">
+        <span class="leg-item"><span class="badge b-official">OFFICIAL</span> authority/court/agency</span>
+        <span class="leg-item"><span class="badge b-confirmed">CONFIRMED</span> 2+ outlets</span>
+        <span class="leg-item"><span class="badge b-reported">REPORTED</span> single official/report</span>
+        <span class="leg-item"><span class="badge b-claim">CLAIM</span> unverified one-sided claim</span>
+      </div>
+      <div class="legend-right">All 40 stories dated 4 Dec 2026 UTC · Bespoke HTML/SVG illustrations</div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
