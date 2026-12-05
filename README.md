@@ -6,15 +6,15 @@
 
 ## Editorial Summary
 
-A `1024×1024` single-frame world-news front page synthesizing **40 verified global developments dated Friday 4 December 2026 (UTC)** across six continents, geopolitics, armed conflict, financial markets, central banking, natural disasters, courts, labour, science, and culture.
+A `1024×1024` world-news front page synthesizing **33 verified developments dated Friday 4 December 2026 (UTC)** across all six continents, armed conflict, labour & financial markets, central banking, unrest, courts, governance, science, climate, and space.
 
 ### Page Architecture
-- **Masthead & KPI Strip**: Midnight-navy banner naming the day (`Friday 4 December 2026`), seven oversized day-in-numbers stat callouts, and an intraday UTC timeline ribbon.
-- **Three Hero Stories (1–3)**: Illustrated lead cards covering the US F-16 downing and uncrewed drone-boat rescue off Oman, Kyiv's day of mourning for 13 victims and evening missile strikes killing two, and the global AI-tech stock rout from Seoul (`KOSPI −5.01%`) to Wall Street (`Nvidia −7.8%`).
-- **Twelve Illustrated Secondary Cards (4–15)**: Symmetric 6×2 grid spanning Papua riot fatalities (`62`), US November payroll contraction (`−6,000`), India RBI's surprise hike (`6.00%`), Tunisia shipwreck (`23 dead`), IRGC Hormuz mine claim, Sarov blast (`5 killed`), Shiveluch `10 km` ash eruption, Yoon Suk-yeol's appeal ruling (`23 yrs`), John Bolton's sentencing (`6 mos`), Italy's 24-hour general strike, Sydney's `41.7°C` heatwave, and Austria's military service extension (`6 → 9 mos`).
-- **Global Cartography & Late Dispatches (16–40)**: Equirectangular vector world map plotting all regions alongside a high-contrast 25-item dispatch digest, an explicit date-audit exclusion check, and an epistemic verification legend (`OFFICIAL`, `CONFIRMED`, `REPORTED`, `CLAIM`).
+- **Masthead, 6-Box KPI Strip & Verified UTC Timeline**: Midnight-navy banner naming the day (`Friday 4 December 2026`), six crisp headline metrics (`13`, `−6,000`, `−5.01%`, `62`, `23`, `6.00%`), and a charcoal `TIMELINE UTC` ribbon restricted to verified intraday milestones.
+- **Three Hero Leads (1–3)**: Illustrated hero cards ranking **Kyiv's day of mourning & fresh night strikes** (`CONFIRMED`), **US −6,000 Nov payrolls & global AI-tech equity selloff** (`CONFIRMED`), and **US F-16 crash off Oman & drone-boat pilot rescue** (`REPORTED`, strictly attributed pending investigation).
+- **Ten Wider Secondary Cards (4–13, 5×2 Grid)**: Papua unrest toll (`62`, `OFFICIAL`), Tunisia shipwreck (`23`, `CONFIRMED`), India RBI 50 bps rate hike (`6.00%`, `OFFICIAL`), Iran Hormuz mine allegations (`CLAIM`), Italy 24-hour general strike (`CONFIRMED`), Sarov nuclear lab blast (`OFFICIAL`), John Bolton sentencing (`CONFIRMED`), Yoon Suk-yeol appeal ruling (`OFFICIAL`), Philippine VP Sara Duterte impeachment testimony (`CONFIRMED`), and Sydney's `41°C+` heatwave (`CONFIRMED`).
+- **Cartography (Pins 1–13) & 20-Item Global Dispatch Digest (14–33)**: Uncluttered sage/navy/crimson vector world map plotting pins `1–13`, paired with a high-contrast 2-column dispatch panel spanning the Americas, Africa, Europe, Middle East, Asia, Oceania, and Space (`14–33`), an explicit non-4-Dec `DATE CHECK` bar, and an epistemic badge legend.
 
-## Methodology & Reproducibility
+## Reproducibility
 
-1. **Deterministic Asset Pipeline**: `broadsheet.html` uses purely local CSS and inline vector SVG illustrations with zero external font or network dependencies, rendered via `render.mjs` using headless Chrome at an exact `1024×1024` viewport into lossless `entry.png`.
-2. **Runtime Entrypoint (`main.ts`)**: Node 22 standard-library-only script (`node:fs`, `node:path`, `node:url`) that deterministically copies `./entry.png` into `$MAKEFUN_OUTPUT_DIR/entry.png` (default `/output/entry.png`) and verifies byte size (`<= 1,048,576` bytes) and image dimensions (`<= 1024×1024` px).
+1. **Asset Generation (`render.mjs`)**: Renders self-contained local HTML/CSS/SVG in `broadsheet.html` with zero external fonts or network calls via headless Chrome at exact `1024×1024` viewport into lossless `entry.png`.
+2. **Runtime Entrypoint (`main.ts`)**: Node 22 standard-library-only entrypoint (`node:fs`, `node:path`, `node:url`) that deterministically copies `./entry.png` into `$MAKEFUN_OUTPUT_DIR/entry.png` (default `/output/entry.png`) and validates format, `<= 1,048,576` bytes, `<= 1024×1024` dimensions, and trailer chunk integrity.
